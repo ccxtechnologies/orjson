@@ -28,8 +28,10 @@ pub(crate) fn serialize(
 ) -> Result<NonNull<PyObject>, SerializeError> {
     let state = SerializerState::new(opts);
     if opt_disabled!(opts, INDENT_2) {
-        ContainerSerializer::new(CompactFormatter, state, default).write(ptr)
+        let mut serializer = ContainerSerializer::new(CompactFormatter, state, default)?;
+        serializer.write(ptr)
     } else {
-        ContainerSerializer::new(IndentFormatter, state, default).write(ptr)
+        let mut serializer = ContainerSerializer::new(IndentFormatter, state, default)?;
+        serializer.write(ptr)
     }
 }
