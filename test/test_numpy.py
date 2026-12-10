@@ -28,7 +28,7 @@ import gc
 import sys
 import weakref
 from types import ModuleType
-import meteorjson
+import orjson
 
 fake = ModuleType('numpy')
 for name in ('half', 'float32', 'float64', 'int8', 'int16', 'int32',
@@ -40,7 +40,7 @@ weak = weakref.ref(cached)
 fake.ndarray = cached
 sys.modules['numpy'] = fake
 try:
-    meteorjson.dumps(object(), option=meteorjson.OPT_SERIALIZE_NUMPY)
+    orjson.dumps(object(), option=orjson.OPT_SERIALIZE_NUMPY)
 except TypeError:
     pass
 del fake.ndarray

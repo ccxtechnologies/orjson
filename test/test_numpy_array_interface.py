@@ -5,7 +5,7 @@ import subprocess
 import sys
 from types import ModuleType
 
-import meteorjson
+import orjson
 
 
 class Interface(ctypes.Structure):
@@ -59,7 +59,7 @@ def _run_regression():
     numpy.__dict__["ndarray"] = Array
     sys.modules["numpy"] = numpy
 
-    assert meteorjson.dumps(Array(), option=meteorjson.OPT_SERIALIZE_NUMPY) == b"[7]"
+    assert orjson.dumps(Array(), option=orjson.OPT_SERIALIZE_NUMPY) == b"[7]"
     assert interface.two == 2
 
 

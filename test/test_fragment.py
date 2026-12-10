@@ -21,16 +21,16 @@ def test_fragment_type_stays_alive_after_exports_removed():
 import gc
 import sys
 import weakref
-import meteorjson
-fragment_type = meteorjson.Fragment
+import orjson
+fragment_type = orjson.Fragment
 weak = weakref.ref(fragment_type)
-del meteorjson.Fragment
-del sys.modules['meteorjson.meteorjson'].Fragment
+del orjson.Fragment
+del sys.modules['orjson.orjson'].Fragment
 del fragment_type
 gc.collect()
 assert weak() is not None
 try:
-    meteorjson.dumps(object())
+    orjson.dumps(object())
 except TypeError:
     pass
 else:

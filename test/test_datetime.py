@@ -42,7 +42,7 @@ AMSTERDAM_1937_DATETIMES = (
 def test_timezone_callback_releases_datetime_owner():
     script = """\
 from datetime import datetime, timedelta, tzinfo
-import meteorjson
+import orjson
 items = []
 class Timezone(tzinfo):
     def __getattribute__(self, name):
@@ -54,7 +54,7 @@ class Timezone(tzinfo):
     def dst(self, dt):
         return timedelta(0)
 items.append(datetime(2026, 1, 1, tzinfo=Timezone()))
-assert meteorjson.dumps(items) == b'["2026-01-01T00:00:00+00:00"]'
+assert orjson.dumps(items) == b'["2026-01-01T00:00:00+00:00"]'
 """
     result = subprocess.run(
         [sys.executable, "-c", script],

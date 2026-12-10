@@ -6,15 +6,15 @@ import sys
 
 def test_numpy_datetime_multiplier_raises():
     code = """
-import meteorjson
+import orjson
 import numpy as np
 
-assert meteorjson.dumps(
-    np.array([0], dtype="datetime64[D]"), option=meteorjson.OPT_SERIALIZE_NUMPY
+assert orjson.dumps(
+    np.array([0], dtype="datetime64[D]"), option=orjson.OPT_SERIALIZE_NUMPY
 ) == b'["1970-01-01T00:00:00"]'
 for value in (np.array([0], dtype="datetime64[2D]"), np.datetime64(0, "2D")):
     try:
-        meteorjson.dumps(value, option=meteorjson.OPT_SERIALIZE_NUMPY)
+        orjson.dumps(value, option=orjson.OPT_SERIALIZE_NUMPY)
     except TypeError:
         pass
     else:

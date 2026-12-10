@@ -102,7 +102,7 @@ else:
                 return result
 
         for _ in range(10):
-            assert meteorjson.dumps(Item.VALUE) == b"[1]"
+            assert orjson.dumps(Item.VALUE) == b"[1]"
         assert all(ref() is None for ref in refs)
 
     def test_cannot_subclass(self):

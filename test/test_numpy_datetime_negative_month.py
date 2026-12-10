@@ -6,15 +6,15 @@ import sys
 
 def test_numpy_datetime_negative_month():
     code = """
-import meteorjson
+import orjson
 import numpy as np
 
-option = meteorjson.OPT_SERIALIZE_NUMPY
+option = orjson.OPT_SERIALIZE_NUMPY
 for month in ("1969-12", "1969-11"):
     expected = ('"' + month + '-01T00:00:00"').encode()
-    assert meteorjson.dumps(np.datetime64(month, "M"), option=option) == expected
+    assert orjson.dumps(np.datetime64(month, "M"), option=option) == expected
     array = np.array([month], dtype="datetime64[M]")
-    assert meteorjson.dumps(array, option=option) == b"[" + expected + b"]"
+    assert orjson.dumps(array, option=option) == b"[" + expected + b"]"
 """
     result = subprocess.run(
         [sys.executable, "-c", code], check=False, capture_output=True, text=True

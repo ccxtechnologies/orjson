@@ -7,13 +7,13 @@ import sys
 def test_uuid_missing_int_does_not_crash():
     code = """
 import uuid
-import meteorjson
+import orjson
 
 value = uuid.UUID(int=0)
 object.__delattr__(value, 'int')
 try:
-    meteorjson.dumps(value)
-except meteorjson.JSONEncodeError:
+    orjson.dumps(value)
+except orjson.JSONEncodeError:
     pass
 else:
     raise AssertionError('invalid UUID serialized')

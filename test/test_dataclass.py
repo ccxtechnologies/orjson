@@ -120,7 +120,7 @@ class TestDataclass:
     def test_slotted_fresh_getter_result_stays_alive(self):
         script = """
 from dataclasses import dataclass
-import meteorjson
+import orjson
 
 @dataclass(slots=True)
 class Item:
@@ -131,7 +131,7 @@ class Item:
             return int("12345678901234567890")
         return object.__getattribute__(self, name)
 
-print(meteorjson.dumps(Item()), flush=True)
+print(orjson.dumps(Item()), flush=True)
 """
         result = subprocess.run(
             [sys.executable, "-c", script], capture_output=True, text=True, check=False
