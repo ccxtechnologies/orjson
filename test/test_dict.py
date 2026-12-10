@@ -108,9 +108,9 @@ class TestDict:
         ).decode()
 
         expected = {a: 1, b: 2}
-        assert meteorjson.loads(json.dumps(expected).encode()) == expected
-        assert meteorjson.loads(json.dumps({a: 1}).encode()) == {a: 1}
-        assert meteorjson.loads(json.dumps({b: 2}).encode()) == {b: 2}
+        assert orjson.loads(json.dumps(expected).encode()) == expected
+        assert orjson.loads(json.dumps({a: 1}).encode()) == {a: 1}
+        assert orjson.loads(json.dumps({b: 2}).encode()) == {b: 2}
 
     def test_dict_pop_replace_first(self):
         "Test pop and replace a first key in a dict with other keys."
